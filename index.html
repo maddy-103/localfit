@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="DressNow — clothes from shops near you, delivered fast, with try at the door." />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="%BASE_URL%fonts/archivo-900-expanded.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%BASE_URL%fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+    <title>DressNow</title>
+    <style>
+      /* Shown only if the app bundle fails to load — never a blank white screen. */
+      #boot-fallback[hidden] { display: none; }
+      #boot-fallback {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: var(--bg, #fff);
+        color: var(--ink, #000);
+        font-family: var(--font-body, system-ui, sans-serif);
+        font-size: 16px;
+        line-height: 1.5;
+        text-align: center;
+      }
+      #boot-fallback .box { max-width: 420px; }
+      #boot-fallback h1 {
+        font-family: var(--font-heading, system-ui, sans-serif);
+        font-size: 28px;
+        text-transform: uppercase;
+        margin: 0 0 12px;
+      }
+      #boot-fallback p { margin: 0 0 8px; }
+      #boot-fallback button {
+        margin-top: 16px;
+        min-height: 44px;
+        padding: 0 24px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--ink, #000);
+        color: var(--bg, #fff);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot-fallback" hidden role="alert">
+      <div class="box">
+        <h1>App could not load</h1>
+        <p>Check your connection and the link you opened, then try again.</p>
+        <p>ऐप लोड नहीं हो सका — कनेक्शन या लिंक जाँचें और फिर प्रयास करें।</p>
+        <button type="button" onclick="location.reload()">Reload</button>
+      </div>
+    </div>
+    <noscript>
+      <div style="padding:24px;font-family:system-ui,sans-serif">
+        Please enable JavaScript to use DressNow. / ऐप चलाने के लिए JavaScript चालू करें।
+      </div>
+    </noscript>
+    <script>
+      (function () {
+        var root = document.getElementById('root');
+        var fallback = document.getElementById('boot-fallback');
+        if (!root || !fallback) return;
+
+        function showFallback() {
+          if (root.childElementCount === 0) fallback.hidden = false;
+        }
+        function hideFallback() {
+          if (root.childElementCount > 0) fallback.hidden = true;
+        }
+
+        // If React mounts after an early transient error, clear the fallback.
+        if (typeof MutationObserver !== 'undefined') {
+          new MutationObserver(hideFallback).observe(root, { childList: true });
+        }
+        window.addEventListener('error', showFallback);
+        window.addEventListener('unhandledrejection', showFallback);
+        window.addEventListener('load', function () {
+          setTimeout(showFallback, 1500);
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

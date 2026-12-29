@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 290 570 610">
+
+  <!-- Hanger hook -->
+  <path d="M 385 460 L 385 385 C 385 330 340 305 335 358 L 335 370"
+        fill="none" stroke="#E75C8A" stroke-width="32" stroke-linecap="round"/>
+  <!-- Hanger shoulders -->
+  <path d="M 385 460 L 130 650" fill="none" stroke="#E75C8A" stroke-width="28" stroke-linecap="round"/>
+  <path d="M 385 460 L 515 535" fill="none" stroke="#E75C8A" stroke-width="28" stroke-linecap="round"/>
+  <!-- Flowing dress folds -->
+  <path d="M 505 515 C 420 545 295 610 135 660 C 108 668 112 692 142 694 C 245 692 375 630 515 548 Z" fill="#E75C8A"/>
+  <path d="M 512 540 C 430 588 310 665 162 725 C 132 738 132 762 162 762 C 272 732 412 650 522 572 Z" fill="#E75C8A"/>
+  <path d="M 515 565 C 445 622 330 710 192 792 C 162 810 180 826 212 812 C 328 762 448 670 525 598 Z" fill="#E75C8A"/>
+  <!-- Scooter wheels -->
+  <circle cx="330" cy="845" r="50" fill="none" stroke="#2E0B36" stroke-width="25"/>
+  <circle cx="625" cy="815" r="50" fill="none" stroke="#2E0B36" stroke-width="25"/>
+  <!-- Handlebar and front column -->
+  <path d="M 522 592 L 582 540 C 592 530 610 532 614 546 L 620 568 C 622 580 612 588 598 586 L 578 582"
+        fill="none" stroke="#2E0B36" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 598 575 C 614 640 625 700 625 762"
+        fill="none" stroke="#2E0B36" stroke-width="26" stroke-linecap="round"/>
+  <!-- Footboard and body -->
+  <path d="M 265 800 L 540 800 C 568 800 588 782 598 758"
+        fill="none" stroke="#2E0B36" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lightning bolt -->
+  <path d="M 365 652 L 468 652 L 428 720 L 505 720 L 368 800 L 400 725 L 338 725 Z" fill="#2E0B36"/>
+
+
+</svg>

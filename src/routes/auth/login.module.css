@@ -1,0 +1,163 @@
+/* Unified sign-in / sign-up screen — one entry for every role except admin. */
+
+.page {
+  padding-block: var(--space-8);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.brand {
+  display: inline-block;
+  width: fit-content;
+}
+
+.title {
+  font-size: var(--fs-h1);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.intro {
+  color: var(--muted);
+  max-width: 44ch;
+}
+
+.offer {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--sale-bg);
+  color: var(--sale-text);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  margin: 0;
+}
+
+.tile {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--tone-sand);
+}
+
+@media (min-width: 768px) {
+  .tile {
+    padding: var(--space-6);
+  }
+}
+
+.card {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: var(--space-6);
+  }
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--field);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-weight: var(--fw-bold);
+  text-align: center;
+  text-decoration: none;
+}
+
+.tabActive {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.phoneRow {
+  display: flex;
+  align-items: start;
+}
+
+.prefix {
+  display: inline-flex;
+  align-items: center;
+  height: var(--tap-primary);
+  margin-top: calc(var(--space-4) + var(--space-3));
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  background: var(--field);
+  font-weight: var(--fw-bold);
+}
+
+.phoneRow > div {
+  flex: 1;
+}
+
+.phoneRow input {
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+}
+
+.switch {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

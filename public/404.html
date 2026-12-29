@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+  </head>
+  <body>
+    <script>
+      // Static-host SPA fallback: turn a direct deep link into a hash route
+      // under the same base directory, so no server rewrite rules are needed.
+      (function () {
+        var last = location.pathname.split('/').pop() || '';
+        var base = location.pathname.slice(0, location.pathname.length - last.length);
+        var hash = location.hash || (last && last.indexOf('.') === -1 ? '#/' + last : '#/');
+        location.replace(base + hash);
+      })();
+    </script>
+  </body>
+</html>
