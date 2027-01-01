@@ -9,6 +9,7 @@ import { Button } from './ui/Button';
 import { Icon } from './icons/Icon';
 import { cx } from '@/lib/cx';
 import styles from './ConsoleLayout.module.css';
+import { ThemeToggle } from './theme/ThemeToggle';
 
 type ConsoleRole = 'shop' | 'rider' | 'admin';
 
@@ -144,7 +145,12 @@ export function ConsoleLayout({ role }: { role: ConsoleRole }) {
                   : t('role.guest')}
               </p>
             </div>
-            <p className={styles.roleLabel}>{t('console.roleLabel', { role: roleName })}</p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <ThemeToggle />
+                <p className={styles.roleLabel}>
+                {t('console.roleLabel', { role: roleName })}
+                </p>
+            </div>
           </div>
           <div className={styles.content}>
             <Outlet />

@@ -11,6 +11,7 @@ import { Sheet } from './ui/Sheet';
 import { SkipLink } from './ui/SkipLink';
 import { cx } from '@/lib/cx';
 import styles from './RootLayout.module.css';
+import { ThemeToggle } from './theme/ThemeToggle';
 
 const DemoPanel = import.meta.env.DEV ? lazy(() => import('./DemoPanel')) : null;
 
@@ -94,6 +95,7 @@ export function RootLayout() {
             <div className={styles.language}>
               <LanguageSwitch />
             </div>
+            <ThemeToggle />
             <Link to="/bag" className={styles.iconLink} aria-label={t('nav.bag')}>
               <Icon name="cart" size={22} />
               <Badge count={bagCount} label={`${t('nav.bag')}: ${bagCount}`} />
